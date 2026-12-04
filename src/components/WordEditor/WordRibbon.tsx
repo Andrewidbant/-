@@ -4437,84 +4437,86 @@ const WordRibbonComponent: React.FC<WordRibbonProps> = ({
             </div>
           )}
 
-          {/* ================= PICTURE TOOLS TAB (تنسيق الصورة) - سطرين ================= */}
+          {/* ================= PICTURE TOOLS TAB (تنسيق الصورة) - مدمج في الشريط السفلي ================= */}
           {activeTab === 'picture' && (
             <div className="ribbon-tab-content-group w-full">
               <div className="ribbon-scroll-row">
-                <div className="flex items-center bg-sky-50/80 border border-sky-200/85 rounded-lg h-[28px] p-0.5 shadow-2xs gap-0.5 shrink-0">
+                <div className="flex items-center bg-sky-50/90 border border-sky-200/90 rounded-lg h-[28px] p-0.5 shadow-2xs gap-1 shrink-0">
+                  <span className="text-[10.5px] font-bold text-slate-700 px-1">القص:</span>
                   <button
                     type="button"
-                    onClick={() => onImageAction?.('align', 'right')}
-                    className="w-[24px] h-full flex items-center justify-center bg-[#eef3f9] hover:bg-sky-100/80 text-slate-800 rounded-md transition cursor-pointer"
-                    title="محاذاة لليمين"
+                    onClick={() => onImageAction?.('crop', 'rect')}
+                    className="px-2 h-full bg-[#eef3f9] hover:bg-sky-100 text-slate-800 rounded-md text-[11px] font-semibold transition cursor-pointer"
                   >
-                    <AlignRight className="w-3.5 h-3.5" />
+                    قص مستطيل
                   </button>
                   <button
                     type="button"
-                    onClick={() => onImageAction?.('align', 'center')}
-                    className="w-[24px] h-full flex items-center justify-center bg-[#eef3f9] hover:bg-sky-100/80 text-slate-800 rounded-md transition cursor-pointer"
-                    title="محاذاة للوسط"
+                    onClick={() => onImageAction?.('crop', 'free')}
+                    className="px-2 h-full bg-[#eef3f9] hover:bg-sky-100 text-slate-800 rounded-md text-[11px] font-semibold transition cursor-pointer"
                   >
-                    <AlignCenter className="w-3.5 h-3.5" />
+                    قص حر
                   </button>
                   <button
                     type="button"
-                    onClick={() => onImageAction?.('align', 'left')}
-                    className="w-[24px] h-full flex items-center justify-center bg-[#eef3f9] hover:bg-sky-100/80 text-slate-800 rounded-md transition cursor-pointer"
-                    title="محاذاة لليسار"
+                    onClick={() => onImageAction?.('crop', 'shape')}
+                    className="px-2 h-full bg-[#eef3f9] hover:bg-sky-100 text-slate-800 rounded-md text-[11px] font-semibold transition cursor-pointer"
                   >
-                    <AlignLeft className="w-3.5 h-3.5" />
+                    قص بالشكل
                   </button>
                 </div>
 
                 <div className="w-px h-4 bg-sky-300/65 mx-0.5 shrink-0" />
 
-                <div className="flex items-center bg-sky-50/80 border border-sky-200/85 rounded-lg h-[28px] p-0.5 shadow-2xs gap-0.5 px-1.5 shrink-0">
-                  <span className="text-[10.5px] font-bold text-slate-600 ml-1">التفاف:</span>
+                <div className="flex items-center bg-sky-50/90 border border-sky-200/90 rounded-lg h-[28px] p-0.5 shadow-2xs gap-1 shrink-0">
+                  <span className="text-[10.5px] font-bold text-slate-700 px-1">الأشكال:</span>
+                  {['دائرة', 'مربع', 'مثلث', 'سداسي', 'معين', 'نجمة'].map((sh) => (
+                    <button
+                      key={sh}
+                      type="button"
+                      onClick={() => onImageAction?.('shape', sh)}
+                      className="px-1.5 h-full bg-[#eef3f9] hover:bg-sky-100 text-slate-800 rounded-md text-[10.5px] font-medium transition cursor-pointer"
+                    >
+                      {sh}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="ribbon-scroll-row">
+                <div className="flex items-center bg-sky-50/90 border border-sky-200/90 rounded-lg h-[28px] p-0.5 shadow-2xs gap-1 shrink-0">
                   <button
                     type="button"
-                    onClick={() => onImageAction?.('wrap', 'inline')}
-                    className="px-2 h-full text-[11px] font-semibold bg-[#eef3f9] hover:bg-sky-100/80 text-slate-800 rounded-md border border-slate-300/70 cursor-pointer transition"
+                    onClick={() => onImageAction?.('removeBg')}
+                    className="flex items-center gap-1 px-2 h-full bg-blue-600 hover:bg-blue-700 text-white rounded-md text-[11px] font-bold transition cursor-pointer shadow-2xs"
                   >
-                    مضمن
+                    <span>إزالة الخلفية التلقائية</span>
                   </button>
+                </div>
+
+                <div className="w-px h-4 bg-sky-300/65 mx-0.5 shrink-0" />
+
+                <div className="flex items-center bg-sky-50/90 border border-sky-200/90 rounded-lg h-[28px] p-0.5 shadow-2xs gap-1 shrink-0">
                   <button
                     type="button"
-                    onClick={() => onImageAction?.('wrap', 'float-right')}
-                    className="px-2 h-full text-[11px] font-semibold bg-[#eef3f9] hover:bg-sky-100/80 text-slate-800 rounded-md border border-slate-300/70 cursor-pointer transition"
+                    onClick={() => onImageAction?.('align', 'right')}
+                    className="px-2 h-full bg-[#eef3f9] hover:bg-sky-100 text-slate-800 rounded-md text-[11px] font-semibold transition cursor-pointer"
                   >
                     يمين
                   </button>
                   <button
                     type="button"
-                    onClick={() => onImageAction?.('wrap', 'float-left')}
-                    className="px-2 h-full text-[11px] font-semibold bg-[#eef3f9] hover:bg-sky-100/80 text-slate-800 rounded-md border border-slate-300/70 cursor-pointer transition"
+                    onClick={() => onImageAction?.('align', 'center')}
+                    className="px-2 h-full bg-[#eef3f9] hover:bg-sky-100 text-slate-800 rounded-md text-[11px] font-semibold transition cursor-pointer"
+                  >
+                    وسط
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onImageAction?.('align', 'left')}
+                    className="px-2 h-full bg-[#eef3f9] hover:bg-sky-100 text-slate-800 rounded-md text-[11px] font-semibold transition cursor-pointer"
                   >
                     يسار
-                  </button>
-                </div>
-              </div>
-
-              <div className="ribbon-scroll-row">
-                <div className="flex items-center bg-sky-50/80 border border-sky-200/85 rounded-lg h-[28px] p-0.5 shadow-2xs gap-0.5 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => onImageAction?.('moveUp')}
-                    className="flex items-center gap-1 px-2 h-full bg-[#eef3f9] hover:bg-sky-100/80 text-indigo-800 rounded-md text-[11px] font-semibold transition cursor-pointer"
-                    title="تحريك لأعلى"
-                  >
-                    <ArrowUp className="w-3.5 h-3.5" />
-                    <span>لأعلى</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onImageAction?.('moveDown')}
-                    className="flex items-center gap-1 px-2 h-full bg-[#eef3f9] hover:bg-sky-100/80 text-indigo-800 rounded-md text-[11px] font-semibold transition cursor-pointer"
-                    title="تحريك لأسفل"
-                  >
-                    <ArrowDown className="w-3.5 h-3.5" />
-                    <span>لأسفل</span>
                   </button>
                 </div>
 
@@ -4522,7 +4524,6 @@ const WordRibbonComponent: React.FC<WordRibbonProps> = ({
                   type="button"
                   onClick={() => onImageAction?.('delete')}
                   className="flex items-center gap-1 px-2.5 h-[28px] bg-rose-600 hover:bg-rose-700 text-white rounded-lg font-bold text-[11px] shadow-2xs transition active:scale-95 cursor-pointer shrink-0"
-                  title="حذف الصورة المحددة"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>حذف الصورة</span>
