@@ -1,0 +1,70 @@
+import React from 'react';
+import { SeparatorHorizontal, EyeOff } from 'lucide-react';
+
+export interface PageBreakDividerProps {
+  pageNumber: number;
+  onInsertBreak?: (afterPageIndex: number) => void;
+  pageIndex: number;
+  widthCm?: number;
+  onToggleWebView?: () => void;
+}
+
+export const PageBreakDivider: React.FC<PageBreakDividerProps> = ({
+  pageNumber,
+  onInsertBreak,
+  pageIndex,
+  widthCm,
+  onToggleWebView,
+}) => {
+  return (
+    <div
+      contentEditable={false}
+      role="separator"
+      aria-label={`فاصل بين الصفحة ${pageNumber} والصفحة ${pageNumber + 1}`}
+      onMouseDown={(e) => {
+        if ((e.target as HTMLElement).closest('[data-break-action="true"]')) {
+          return;
+        }
+        e.preventDefault();
+      }}
+      onDoubleClick={() => onToggleWebView?.()}
+      style={{
+        ...(widthCm ? { width: `${widthCm}cm` } : {}),
+        height: '0.2cm',
+        minHeight: '0.2cm',
+        maxHeight: '0.2cm',
+      }}
+      className="no-print w-[210mm] max-w-full mx-auto my-1.5 select-none relative z-10 flex items-center justify-center gap-2 shrink-0 group cursor-pointer"
+      title={`فاصل صفحات خفيف بين ص ${pageNumber} وص ${pageNumber + 1} - انقر نقراً مزدوجاً للتبديل لوضع الويب`}
+    >
+      <div className="flex-1 border-t border-dashed border-slate-300 group-hover:border-sky-500 transition-colors" />
+      <div className="opacity-40 group-hover:opacity-100 transition-opacity px-2 py-0.5 text-[9px] rounded bg-slate-700 text-white flex items-center gap-1.5 shrink-0 shadow-2xs">
+        <span>ص {pageNumber} ⟷ ص {pageNumber + 1}</span>
+        {onInsertBreak && (
+          <button
+            type="button"
+            data-break-action="true"
+            onClick={() => onInsertBreak?.(pageIndex)}
+            className="text-sky-300 hover:text-white underline cursor-pointer"
+            title="إدراج فاصل جديد"
+          >
+            + فاصل
+          </button>
+        )}
+        {onToggleWebView && (
+          <button
+            type="button"
+            data-break-action="true"
+            onClick={onToggleWebView}
+            className="text-slate-300 hover:text-white cursor-pointer"
+            title="إخفاء الفواصل"
+          >
+            <EyeOff className="w-2.5 h-2.5" />
+          </button>
+        )}
+      </div>
+      <div className="flex-1 border-t border-dashed border-slate-300 group-hover:border-sky-500 transition-colors" />
+    </div>
+  );
+};
+
